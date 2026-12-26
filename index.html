@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markodes Lock in</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <div>
+          <h1>MARKODES <span>LOCK IN</span></h1>
+          <p>BUILD YOUR BEST SELF.</p>
+        </div>
+      </div>
+      <div class="today">
+        <span class="live-dot"></span>
+        <span id="current-date">TODAY</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL FITNESS HQ</p>
+          <h2>Time to <span>lock in.</span></h2>
+          <p class="subtext">Consistency creates results. Let's get to work.</p>
+        </div>
+        <div class="streak">
+          <span></span>
+          <div><strong id="streak-count">0</strong><small>DAY STREAK</small></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">DAILY OVERVIEW</p><h3>Your nutrition</h3></div>
+          <span class="tag">TODAY</span>
+        </div>
+
+        <div class="calorie-card">
+          <div class="calorie-info">
+            <div>
+              <p class="muted">CALORIES CONSUMED</p>
+              <h2><span id="calories-total">0</span><small> / 2,200 kcal</small></h2>
+            </div>
+            <div class="calorie-remaining">
+              <strong id="calories-remaining">2,200</strong>
+              <small>REMAINING</small>
+            </div>
+          </div>
+          <div class="progress-track large"><div id="calorie-bar" class="progress-fill"></div></div>
+          <div class="progress-labels"><span>0 kcal</span><span>2,200 kcal goal</span></div>
+        </div>
+
+        <div class="macro-grid">
+          <div class="macro-card">
+            <div class="macro-top"><span>PROTEIN</span><span></span></div>
+            <h3><span id="protein-total">0</span><small> / 175g</small></h3>
+            <div class="progress-track"><div id="protein-bar" class="progress-fill protein-fill"></div></div>
+            <p class="muted">Daily target</p>
+          </div>
+          <div class="macro-card">
+            <div class="macro-top"><span>CARBS</span><span></span></div>
+            <h3><span id="carbs-total">0</span><small> / 230g</small></h3>
+            <div class="progress-track"><div id="carbs-bar" class="progress-fill carbs-fill"></div></div>
+            <p class="muted">Daily target</p>
+          </div>
+          <div class="macro-card">
+            <div class="macro-top"><span>FATS</span><span></span></div>
+            <h3><span id="fat-total">0</span><small> / 70g</small></h3>
+            <div class="progress-track"><div id="fat-bar" class="progress-fill fat-fill"></div></div>
+            <p class="muted">Daily target</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">FUEL YOUR BODY</p><h3>Food journal</h3></div>
+          <span class="tag">DAILY LOG</span>
+        </div>
+
+        <form id="meal-form" class="form-card">
+          <div class="form-title"><span>＋</span><h4>Add a meal</h4></div>
+          <div class="food-presets" id="food-presets" aria-label="Quick-select foods"></div>
+          <p class="preset-help">Preset buttons add one estimated serving directly to your totals.</p>
+          <div class="form-grid">
+            <label class="full">Food name
+              <input id="food-name" type="text" placeholder="e.g. Chicken and rice" required>
+            </label>
+            <label>Calories
+              <input id="food-calories" type="number" min="0" required>
+            </label>
+            <label>Protein (g)
+              <input id="food-protein" type="number" min="0" required>
+            </label>
+            <label>Carbs (g)
+              <input id="food-carbs" type="number" min="0" required>
+            </label>
+            <label>Fat (g)
+              <input id="food-fat" type="number" min="0" required>
+            </label>
+          </div>
+          <button class="primary-btn" type="submit">+ Add to food journal</button>
+        </form>
+
+        <div id="meal-list" class="meal-list">
+          <p class="empty-state">No meals logged yet. Add your first meal above.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">PUT IN THE WORK</p><h3>Today's workout</h3></div>
+          <span class="tag">TRAINING</span>
+        </div>
+
+        <div class="workout-card">
+          <div class="workout-header">
+            <div>
+              <p class="muted">TODAY'S PLAN</p>
+              <h3 id="today-workout">Loading...</h3>
+            </div>
+            <span class="workout-icon"></span>
+          </div>
+          <p id="workout-description" class="subtext"></p>
+          <button id="workout-button" class="secondary-btn">Mark workout complete</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">STAY CONSISTENT</p><h3>Weekly schedule</h3></div>
+          <span class="tag">7 DAYS</span>
+        </div>
+        <div id="weekly-schedule" class="schedule-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><p class="eyebrow">WATCH THE PROGRESS</p><h3>Weight tracker</h3></div>
+          <span class="tag">BODY WEIGHT</span>
+        </div>
+
+        <form id="weight-form" class="weight-form">
+          <label>Today's weight (lb)
+            <input id="weight-input" type="number" min="1" max="1000" step="0.1" placeholder="170.0" required>
+          </label>
+          <button class="primary-btn" type="submit">Save weight</button>
+        </form>
+
+        <div class="weight-card">
+          <p class="muted">LATEST WEIGHT</p>
+          <h2 id="latest-weight">-- <small>lb</small></h2>
+          <div id="weight-history" class="weight-history">
+            <p class="empty-state">Your weight entries will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>MARKODES LOCK IN</p>
+       
+    </main>
+  </div>
+</body>
+</html>
